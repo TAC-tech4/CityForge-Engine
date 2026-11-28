@@ -12,7 +12,7 @@
 ## 驗證
 
 - `npm test` 為 6 個 Node 測試，涵蓋快照資料總數、起點、分區、碰撞、運動穿牆防護、LOD 和屋頂庭院。
-- `npm run test:browser` 涵蓋桌面移動、手機尺寸下的雙指、切換起點後的分區回收、畫質選項與資源錯誤。輸出在 GitHub Actions 的 `browser-evidence` artifact。
+- `npm run test:browser` 涵蓋鍵盤步行跨區、手機尺寸下的雙指、切換起點後的分區回收、畫質選項與資源錯誤。輸出在 GitHub Actions 的 `browser-evidence` artifact。
 - Browser 測試使用 Chromium 搭配 SwiftShader 與 iPhone 尺寸、Pixel Ratio、User-Agent 及觸控模擬。實體 iPhone Safari FPS、記憶體及長時間熱降頻尚待驗證。
 
 ## 已知限制

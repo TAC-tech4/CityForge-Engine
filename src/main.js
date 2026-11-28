@@ -112,10 +112,26 @@ function spawnIfReady() {
     travel = null
     return
   }
+  player.yaw = openHeading()
   travel = null
   enter.disabled = false
   enter.textContent = hasPlayed ? '繼續探索' : '進入街區'
   canvas.dataset.state = 'ready'
+}
+
+function openHeading() {
+  let heading = player.yaw, longest = 0
+  for (let i = 0; i < 48; i++) {
+    const yaw = i * Math.PI / 24
+    const dx = -Math.sin(yaw), dz = -Math.cos(yaw)
+    let distance = .75
+    while (distance < 63 && !stream.blocks(player.x + dx * distance, player.z + dz * distance)) distance += .75
+    if (distance > longest) {
+      heading = yaw
+      longest = distance
+    }
+  }
+  return heading
 }
 
 function mapPoint(x,z,w) {
@@ -203,6 +219,7 @@ function tick(time) {
     canvas.dataset.triangles = String(renderer.info.render.triangles)
     canvas.dataset.fps = String(fps)
     canvas.dataset.profile = String(level)
+    canvas.dataset.tile = tileAt(world,player.x,player.z).join('-')
   }
   if (playing && !travel && !document.hidden && delta < .35) {
     elapsed += delta

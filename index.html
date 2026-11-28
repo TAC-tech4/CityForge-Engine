@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101b1c">
+  <meta name="description" content="從 OpenStreetMap 資料生成的臺北西門町 3D 街區。">
+  <title>CityForge Engine · 臺北西門町</title>
+</head>
+<body>
+  <main>
+    <canvas id="scene" aria-label="CityForge 臺北 3D 場景"></canvas>
+    <header class="top">
+      <div class="brand"><span class="brand-icon" aria-hidden="true">◩</span><span>CityForge<span class="engine"> Engine</span></span></div>
+      <button id="menu" type="button" hidden>探索設定</button>
+    </header>
+    <section id="map-panel" class="map-panel" aria-label="位置與方向">
+      <canvas id="map" width="230" height="230" aria-label="街區小地圖"></canvas>
+      <div><span>西門町</span><span id="heading">N</span></div>
+    </section>
+    <section id="panel" class="panel" aria-labelledby="title">
+      <div class="eyebrow">CITYFORGE / PHASE 0</div>
+      <h1 id="title">走進西門町</h1>
+      <p id="summary">以 OpenStreetMap 的道路和建物輪廓，即時生成可步行探索的臺北街區。</p>
+      <div class="facts" id="facts" hidden>
+        <span><strong id="area">—</strong><small>平方公里</small></span>
+        <span><strong id="buildings">—</strong><small>建物輪廓</small></span>
+        <span><strong id="tiles">—</strong><small>串流分區</small></span>
+      </div>
+      <div class="options">
+        <label>探索起點<select id="start" disabled></select></label>
+        <label>畫質<select id="quality"><option value="auto">自動</option><option value="low">流暢</option><option value="balanced">均衡</option><option value="high">細節</option></select></label>
+      </div>
+      <button id="enter" type="button" disabled>載入地理資料中…</button>
+      <p class="controls-copy">手機左手移動、右手拖曳轉向。桌面使用 WASD 或方向鍵，拖曳畫面轉向。</p>
+    </section>
+    <output id="status" hidden role="status"></output>
+    <div id="joystick" aria-label="移動搖桿" hidden><div id="stick"></div></div>
+    <button id="run" type="button" aria-pressed="false" hidden>快走</button>
+    <footer>
+      <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>
+      <a href="https://github.com/TAC-tech4/CityForge-Engine/tree/main/public/city" target="_blank" rel="noopener">資料・ODbL</a>
+      <span id="perf" hidden></span>
+    </footer>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
